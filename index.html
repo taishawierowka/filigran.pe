@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Studio — Estética Premium</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Cormorant Garamond', 'serif'],
+            body: ['Manrope', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .app-root { height: 100%; overflow-y: auto; overflow-x: hidden; }
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.7s ease forwards; }
+    .fade-in-delay-1 { animation-delay: 0.15s; }
+    .fade-in-delay-2 { animation-delay: 0.3s; }
+    .fade-in-delay-3 { animation-delay: 0.45s; }
+    .fade-in-delay-4 { animation-delay: 0.6s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .cta-pulse { animation: pulse 2.5s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); } 50% { box-shadow: 0 0 0 12px rgba(37,211,102,0); } }
+    .gradient-gold { background: linear-gradient(135deg, #1a1a1a 0%, #2d2418 50%, #1a1a1a 100%); }
+    .text-gold { color: #c9a96e; }
+    .bg-gold { background-color: #c9a96e; }
+    .border-gold { border-color: #c9a96e; }
+    .testimonial-card { backdrop-filter: blur(10px); background: rgba(26,26,26,0.7); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-root w-full bg-[#0f0f0f] text-white font-body"><!-- Floating WhatsApp CTA --> <a id="floating-cta" href="#" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl cta-pulse hover:scale-110 transition-transform">
+    <svg width="28" height="28" viewbox="0 0 24 24" fill="currentColor">
+     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.257-.154-2.874.854.854-2.874-.154-.257A8 8 0 1112 20z" />
+    </svg></a> <!-- Hero Section -->
+   <section class="gradient-gold relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+     <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-[#c9a96e] blur-[100px]"></div>
+     <div class="absolute bottom-10 right-10 w-48 h-48 rounded-full bg-[#c9a96e] blur-[80px]"></div>
+    </div>
+    <div class="relative max-w-lg mx-auto px-6 pt-12 pb-16 text-center">
+     <p id="el-brand" class="fade-in text-gold font-heading text-lg tracking-[0.3em] uppercase mb-6">Glow Studio</p>
+     <h1 id="el-headline" class="fade-in fade-in-delay-1 font-heading text-4xl md:text-5xl font-bold leading-tight mb-5 text-white">Transforma tu piel con tratamientos de nivel clínico</h1>
+     <p id="el-subheadline" class="fade-in fade-in-delay-2 text-gray-300 text-base md:text-lg leading-relaxed mb-8">Resultados visibles desde la primera sesión. Tecnología avanzada y profesionales certificados en el corazón de Lima.</p><a id="hero-cta" href="#" target="_blank" rel="noopener noreferrer" class="fade-in fade-in-delay-3 inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fbd5a] text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:scale-105 shadow-lg shadow-green-900/30">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.257-.154-2.874.854.854-2.874-.154-.257A8 8 0 1112 20z" />
+      </svg><span id="el-cta-text">Reserva tu cita ahora</span> </a>
+     <p class="fade-in fade-in-delay-4 text-xs text-gray-400 mt-4">Respuesta en menos de 5 minutos · Sin compromiso</p>
+    </div>
+   </section><!-- Trust Bar -->
+   <section class="bg-[#141414] border-y border-[#2a2a2a] py-5">
+    <div class="max-w-lg mx-auto px-6 flex items-center justify-center gap-6 text-center">
+     <div>
+      <p class="text-gold font-bold text-xl">+2,500</p>
+      <p class="text-gray-400 text-xs">Clientes felices</p>
+     </div>
+     <div class="w-px h-8 bg-[#333]"></div>
+     <div>
+      <p class="text-gold font-bold text-xl">4.9 ⭐</p>
+      <p class="text-gray-400 text-xs">Google Reviews</p>
+     </div>
+     <div class="w-px h-8 bg-[#333]"></div>
+     <div>
+      <p class="text-gold font-bold text-xl">8 años</p>
+      <p class="text-gray-400 text-xs">De experiencia</p>
+     </div>
+    </div>
+   </section><!-- Services -->
+   <section class="py-14 px-6 max-w-lg mx-auto">
+    <h2 class="font-heading text-3xl text-center font-bold mb-3">Nuestros Tratamientos</h2>
+    <p class="text-gray-400 text-center text-sm mb-10">Protocolos personalizados con tecnología de última generación</p>
+    <div class="grid grid-cols-1 gap-4" id="services-grid">
+     <div class="service-card bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5 flex items-start gap-4 hover:border-[#c9a96e] transition-colors">
+      <div class="w-11 h-11 rounded-xl bg-[#c9a96e]/10 flex items-center justify-center flex-shrink-0">
+       <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+      </div>
+      <div>
+       <p id="el-service-1" class="font-semibold text-white mb-1">Limpieza Facial Profunda</p>
+       <p class="text-gray-400 text-sm">Elimina impurezas y revitaliza tu piel desde la primera sesión.</p>
+      </div>
+     </div>
+     <div class="service-card bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5 flex items-start gap-4 hover:border-[#c9a96e] transition-colors">
+      <div class="w-11 h-11 rounded-xl bg-[#c9a96e]/10 flex items-center justify-center flex-shrink-0">
+       <i data-lucide="droplets" class="w-5 h-5 text-gold"></i>
+      </div>
+      <div>
+       <p id="el-service-2" class="font-semibold text-white mb-1">Hidratación con Ácido Hialurónico</p>
+       <p class="text-gray-400 text-sm">Recupera la luminosidad y elasticidad natural de tu rostro.</p>
+      </div>
+     </div>
+     <div class="service-card bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5 flex items-start gap-4 hover:border-[#c9a96e] transition-colors">
+      <div class="w-11 h-11 rounded-xl bg-[#c9a96e]/10 flex items-center justify-center flex-shrink-0">
+       <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
+      </div>
+      <div>
+       <p id="el-service-3" class="font-semibold text-white mb-1">Tratamiento Anti-Edad</p>
+       <p class="text-gray-400 text-sm">Reduce líneas de expresión con protocolos clínicos avanzados.</p>
+      </div>
+     </div>
+     <div class="service-card bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5 flex items-start gap-4 hover:border-[#c9a96e] transition-colors">
+      <div class="w-11 h-11 rounded-xl bg-[#c9a96e]/10 flex items-center justify-center flex-shrink-0">
+       <i data-lucide="zap" class="w-5 h-5 text-gold"></i>
+      </div>
+      <div>
+       <p id="el-service-4" class="font-semibold text-white mb-1">Dermapen / Microneedling</p>
+       <p class="text-gray-400 text-sm">Estimula la regeneración celular para una piel más firme y joven.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Benefits / Why Us -->
+   <section class="bg-[#141414] py-14 px-6">
+    <div class="max-w-lg mx-auto">
+     <h2 class="font-heading text-3xl text-center font-bold mb-10">¿Por qué elegirnos?</h2>
+     <div class="space-y-5">
+      <div class="flex items-start gap-4">
+       <div class="w-8 h-8 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check" class="w-4 h-4 text-[#25D366]"></i>
+       </div>
+       <div>
+        <p class="font-semibold text-white">Profesionales certificados</p>
+        <p class="text-gray-400 text-sm">Equipo con formación internacional y más de 8 años de experiencia.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4">
+       <div class="w-8 h-8 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check" class="w-4 h-4 text-[#25D366]"></i>
+       </div>
+       <div>
+        <p class="font-semibold text-white">Tecnología de última generación</p>
+        <p class="text-gray-400 text-sm">Equipos importados con estándares europeos de calidad y seguridad.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4">
+       <div class="w-8 h-8 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check" class="w-4 h-4 text-[#25D366]"></i>
+       </div>
+       <div>
+        <p class="font-semibold text-white">Resultados comprobados</p>
+        <p class="text-gray-400 text-sm">Miles de clientes satisfechos con resultados visibles desde la primera sesión.</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4">
+       <div class="w-8 h-8 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check" class="w-4 h-4 text-[#25D366]"></i>
+       </div>
+       <div>
+        <p class="font-semibold text-white">Evaluación gratuita personalizada</p>
+        <p class="text-gray-400 text-sm">Analizamos tu piel sin costo y diseñamos un plan a tu medida.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section class="py-14 px-6 max-w-lg mx-auto">
+    <h2 class="font-heading text-3xl text-center font-bold mb-10">Lo que dicen nuestras clientas</h2>
+    <div class="space-y-4">
+     <div class="testimonial-card border border-[#2a2a2a] rounded-2xl p-5">
+      <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400 text-sm">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm italic mb-3">"Desde la primera sesión noté la diferencia. Mi piel se ve más luminosa y fresca. El equipo es súper profesional y el ambiente es increíble."</p>
+      <p class="text-gold text-sm font-semibold">— Camila R., Miraflores</p>
+     </div>
+     <div class="testimonial-card border border-[#2a2a2a] rounded-2xl p-5">
+      <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400 text-sm">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm italic mb-3">"Probé muchos centros antes pero ninguno se compara. Aquí realmente entienden lo que tu piel necesita. 100% recomendado."</p>
+      <p class="text-gold text-sm font-semibold">— Valentina M., San Isidro</p>
+     </div>
+     <div class="testimonial-card border border-[#2a2a2a] rounded-2xl p-5">
+      <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400 text-sm">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm italic mb-3">"Me encanta que todo es personalizado. No te venden paquetes genéricos, sino que arman un plan específico para ti."</p>
+      <p class="text-gold text-sm font-semibold">— Andrea L., Surco</p>
+     </div>
+    </div>
+   </section><!-- FAQ / Objection Handling -->
+   <section class="bg-[#141414] py-14 px-6">
+    <div class="max-w-lg mx-auto">
+     <h2 class="font-heading text-3xl text-center font-bold mb-10">Preguntas frecuentes</h2>
+     <div class="space-y-3" id="faq-container">
+      <div class="faq-item border border-[#2a2a2a] rounded-xl overflow-hidden"><button class="faq-toggle w-full text-left p-5 flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold text-sm text-white">¿Los tratamientos son dolorosos?</span> <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform"></i> </button>
+       <div class="faq-answer hidden px-5 pb-5">
+        <p class="text-gray-400 text-sm">No. Utilizamos técnicas y equipos diseñados para minimizar cualquier molestia. La mayoría de nuestras clientas describen la experiencia como relajante.</p>
+       </div>
+      </div>
+      <div class="faq-item border border-[#2a2a2a] rounded-xl overflow-hidden"><button class="faq-toggle w-full text-left p-5 flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold text-sm text-white">¿Cuántas sesiones necesito para ver resultados?</span> <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform"></i> </button>
+       <div class="faq-answer hidden px-5 pb-5">
+        <p class="text-gray-400 text-sm">Muchos tratamientos muestran resultados desde la primera sesión. En tu evaluación gratuita te daremos un plan con tiempos realistas según tu caso.</p>
+       </div>
+      </div>
+      <div class="faq-item border border-[#2a2a2a] rounded-xl overflow-hidden"><button class="faq-toggle w-full text-left p-5 flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold text-sm text-white">¿Tienen alguna promoción para nuevas clientas?</span> <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform"></i> </button>
+       <div class="faq-answer hidden px-5 pb-5">
+        <p class="text-gray-400 text-sm">¡Sí! Escríbenos por WhatsApp y te contamos sobre nuestras ofertas especiales para tu primera visita. Sin compromiso.</p>
+       </div>
+      </div>
+      <div class="faq-item border border-[#2a2a2a] rounded-xl overflow-hidden"><button class="faq-toggle w-full text-left p-5 flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold text-sm text-white">¿Dónde están ubicados?</span> <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform"></i> </button>
+       <div class="faq-answer hidden px-5 pb-5">
+        <p class="text-gray-400 text-sm">Estamos en una zona céntrica de Lima con fácil acceso. Al agendar tu cita te enviamos la ubicación exacta por WhatsApp.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Final CTA -->
+   <section class="py-16 px-6 text-center">
+    <div class="max-w-lg mx-auto">
+     <h2 class="font-heading text-3xl font-bold mb-4">¿Lista para transformar tu piel?</h2>
+     <p class="text-gray-400 mb-8">Agenda tu evaluación gratuita hoy y da el primer paso hacia la piel que siempre quisiste.</p><a id="final-cta" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1fbd5a] text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:scale-105 shadow-lg shadow-green-900/30 cta-pulse">
+      <svg width="22" height="22" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.257-.154-2.874.854.854-2.874-.154-.257A8 8 0 1112 20z" />
+      </svg><span id="el-final-cta-text">Reserva tu cita ahora</span> </a>
+     <p class="text-xs text-gray-500 mt-4">Respuesta inmediata · Evaluación sin costo · Sin compromiso</p>
+    </div>
+   </section><!-- Footer -->
+   <footer class="border-t border-[#2a2a2a] py-8 px-6 text-center">
+    <p id="el-footer-brand" class="text-gold font-heading text-lg tracking-[0.2em] uppercase mb-2">Glow Studio</p>
+    <p class="text-gray-500 text-xs">© 2024 Todos los derechos reservados · Lima, Perú</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      brand_name: 'Glow Studio',
+      hero_headline: 'Transforma tu piel con tratamientos de nivel clínico',
+      hero_subheadline: 'Resultados visibles desde la primera sesión. Tecnología avanzada y profesionales certificados en el corazón de Lima.',
+      whatsapp_number: '51987654321',
+      cta_text: 'Reserva tu cita ahora',
+      service_1: 'Limpieza Facial Profunda',
+      service_2: 'Hidratación con Ácido Hialurónico',
+      service_3: 'Tratamiento Anti-Edad',
+      service_4: 'Dermapen / Microneedling',
+      background_color: '#0f0f0f',
+      surface_color: '#1a1a1a',
+      text_color: '#ffffff',
+      accent_color: '#c9a96e',
+      cta_color: '#25D366',
+      font_family: 'Manrope',
+      font_size: 16
+    };
+
+    function getWhatsAppUrl(number) {
+      return `https://wa.me/${number}?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n%20gratuita`;
+    }
+
+    function updateWhatsAppLinks(number) {
+      const url = getWhatsAppUrl(number);
+      document.getElementById('floating-cta').href = url;
+      document.getElementById('hero-cta').href = url;
+      document.getElementById('final-cta').href = url;
+    }
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+
+      document.getElementById('el-brand').textContent = c.brand_name;
+      document.getElementById('el-headline').textContent = c.hero_headline;
+      document.getElementById('el-subheadline').textContent = c.hero_subheadline;
+      document.getElementById('el-cta-text').textContent = c.cta_text;
+      document.getElementById('el-final-cta-text').textContent = c.cta_text;
+      document.getElementById('el-service-1').textContent = c.service_1;
+      document.getElementById('el-service-2').textContent = c.service_2;
+      document.getElementById('el-service-3').textContent = c.service_3;
+      document.getElementById('el-service-4').textContent = c.service_4;
+      document.getElementById('el-footer-brand').textContent = c.brand_name;
+
+      updateWhatsAppLinks(c.whatsapp_number);
+
+      // Colors
+      const root = document.querySelector('.app-root');
+      root.style.backgroundColor = c.background_color;
+
+      document.querySelectorAll('.service-card').forEach(el => {
+        el.style.backgroundColor = c.surface_color;
+      });
+      document.querySelectorAll('.testimonial-card').forEach(el => {
+        el.style.backgroundColor = c.surface_color;
+      });
+
+      document.querySelectorAll('.text-gold').forEach(el => {
+        el.style.color = c.accent_color;
+      });
+
+      // Font
+      const fontStack = `${c.font_family}, Manrope, sans-serif`;
+      root.style.fontFamily = fontStack;
+
+      // Font size
+      const base = c.font_size;
+      document.getElementById('el-headline').style.fontSize = `${base * 2.25}px`;
+      document.getElementById('el-subheadline').style.fontSize = `${base}px`;
+    }
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('[data-lucide]');
+      const isOpen = !answer.classList.contains('hidden');
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+      document.querySelectorAll('.faq-toggle [data-lucide]').forEach(i => i.style.transform = '');
+      if (!isOpen) {
+        answer.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // SDK Init
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.cta_color || defaultConfig.cta_color, set: (v) => { config.cta_color = v; window.elementSdk.setConfig({ cta_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['brand_name', config.brand_name || defaultConfig.brand_name],
+        ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+        ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+        ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number],
+        ['cta_text', config.cta_text || defaultConfig.cta_text],
+        ['service_1', config.service_1 || defaultConfig.service_1],
+        ['service_2', config.service_2 || defaultConfig.service_2],
+        ['service_3', config.service_3 || defaultConfig.service_3],
+        ['service_4', config.service_4 || defaultConfig.service_4]
+      ])
+    });
+
+    applyConfig(defaultConfig);
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a03f43595ff22754',t:'MTc4MDE2MDA5MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
